@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+.timeline-wrapper {
+    position: relative;
+}
+
+@media (min-width: 1024px) {
+    .timeline-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 50%;
+        height: 100%;
+        background-color: #0d1117; /* dark-bg */
+        z-index: -2;
+    }
+
+    .timeline-wrapper::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 100%;
+        background-color: #ef4444; 
+        z-index: -1;
+    }
+}
+
+@media (max-width: 1023px) {
+    body {
+        background-color: #0d1117;
+    }
+}
+
+.arrow {
+    position: relative;
+}
+.arrow::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) rotate(-135deg);
+    width: 10px;
+    height: 10px;
+    border-style: solid;
+    border-color: #ef4444;
+    border-width: 2px 2px 0 0;
+}
+.arrow-left::after {
+    left: -5px;
+}
+.arrow-right::after {
+    right: -5px;
+    transform: translateY(-50%) rotate(45deg);
+}
