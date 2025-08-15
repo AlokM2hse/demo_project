@@ -1,11 +1,11 @@
 import React from 'react'
 import StatsGrid from '../components/StatsGrid'
-import NetworkActivityChart from '../../controllers/NetworkActivityChart'
-import TopCampaignBarChart from '../../controllers/topCampaignBarChart'
-import CampaignBarChart from '../../controllers/CampaignBarChart'
 import { campaignVersions, monthlyLeadsData, networkActivityData, niddleData, topCampaigns } from '../../models/dashboardData'
-import PiChart from '../../controllers/piChart'
-import NiddleChart from '../../controllers/NiddleChart'
+import NetworkActivityChart from '../../controllers/dashboardController/NetworkActivityChart'
+import TopCampaignBarChart from '../../controllers/dashboardController/TopCampaignBarChart'
+import CampaignBarChart from '../../controllers/dashboardController/CampaignBarChart'
+import PiChart from '../../controllers/dashboardController/PiChart'
+import NiddleChart from '../../controllers/dashboardController/NiddleChart'
 
 function Dashboard() {
     return (
