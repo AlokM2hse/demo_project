@@ -3,7 +3,7 @@ import StatsCard from "./StatsCard";
 
 const StatsGrid = () => {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-2 lg:gap-4 sm:grid-cols-2 lg:grid-cols-4 mt-3 lg:mt-0">
       {statsData.map((stat) => (
         <StatsCard
           key={stat.id}

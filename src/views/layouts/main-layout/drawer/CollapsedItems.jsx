@@ -1,4 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
+import { GoDotFill } from "react-icons/go";
+
 
 export default function CollapsedItems({ subItems, open }) {
   const location = useLocation();
@@ -17,12 +19,13 @@ export default function CollapsedItems({ subItems, open }) {
             {subItem.path ? (
               <Link
                 to={subItem.path}
-                className={`block rounded px-3 py-2 text-sm transition ${
+                className={`flex gap-2 items-center rounded px-3 py-2 text-sm transition ${
                   location.pathname === subItem.path
                     ? "bg-[#05396C] text-white"
                     : "hover:bg-gray-200 text-gray-800"
                 } ${subItem.active ? "opacity-100" : "opacity-50"}`}
               >
+                <GoDotFill  size={10}/>
                 {subItem.title}
               </Link>
             ) : (

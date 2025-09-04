@@ -37,7 +37,7 @@ const MainLayout = ({ children }) => {
         component="main"
         sx={(theme) => ({
           flexGrow: 1,
-          p: { xs: theme.spacing(2), md: theme.spacing(3) },
+          p: { xs: theme.spacing(2), md: theme.spacing(3)},
           minHeight: '100vh',
           width: { xs: 1, sm: `calc(100% - ${drawerWidth}px)` },
           bgcolor: 'grey.100',

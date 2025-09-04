@@ -9,7 +9,6 @@ export default function DrawerListItem({ item }) {
   const [open, setOpen] = useState(false);
 
   const handleCollapsedItem = () => {
-    // If collapsible, toggle; if not, let Link handle navigation
     if (item.collapsible) {
       setOpen(!open);
     }
@@ -23,7 +22,6 @@ export default function DrawerListItem({ item }) {
         }`}
     >
       {collapsible ? (
-        // Collapsible menu item (toggle only)
         <button
           onClick={handleCollapsedItem}
           className={`flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left w-full transition ${location.pathname === path

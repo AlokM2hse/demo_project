@@ -1,17 +1,26 @@
 import { lazy, Suspense } from "react";
 import { paths, rootPaths } from "../models/data/drwerItems";
-import { Outlet } from "react-router-dom";
-import { createBrowserRouter } from "react-router-dom";
+import { Outlet, createBrowserRouter } from "react-router-dom";
 import ProtectedRoute from "../controllers/middleware/ProtectedRoute";
+
 import LinearLoader from "../views/components/LinearLoader";
+import Progress from "@/views/components/ProgressCard"; // Full page loader
+
 const MainLayout = lazy(() => import("../views/layouts/main-layout"));
-const Dashboard = lazy(() => import("@/views/pages/Dashboard"));
-const App = lazy(() => import("../App"));
-const Progress = lazy(() => import("@/views/components/ProgressCard"));
 const AuthLayout = lazy(() => import("../views/layouts/auth-layout"));
+
+const App = lazy(() => import("../App"));
+
+const Dashboard = lazy(() => import("@/views/pages/Dashboard"));
 const LoginPage = lazy(() => import('@/views/pages/LoginPage'));
-const CoursesPage = lazy(()=>import("../views/pages/CoursesPage")) ;
-const CategoriesPage = lazy(()=>import("../views/pages/CategoriesPage")) ;
+const CoursesPage = lazy(() => import("../views/pages/CoursesPage"));
+const CategoriesPage = lazy(() => import("../views/pages/CategoriesPage"));
+const NVQLevel2  =  lazy(() => import("../views/pages/NVQLevel2"));
+const NVQLevel3  =  lazy(() => import("../views/pages/NVQLevel3"));
+const NVQLevel4  =  lazy(() => import("../views/pages/NVQLevel4"));
+const NVQLevel5  =  lazy(() => import("../views/pages/NVQLevel5"));
+const NVQLevel6  =  lazy(() => import("../views/pages/NVQLevel6"));
+const NVQLevel7  =  lazy(() => import("../views/pages/NVQLevel7"));
 
 
 export const router = createBrowserRouter([
@@ -23,7 +32,7 @@ export const router = createBrowserRouter([
     ),
     children: [
       {
-        path: rootPaths.authRoot,
+        path: rootPaths.authRoot, 
         element: (
           <Suspense fallback={<Progress />}>
             <AuthLayout />
@@ -31,27 +40,31 @@ export const router = createBrowserRouter([
         ),
         children: [
           {
-            path: paths.auth.login,
+            path: paths.auth.login, 
             element: <LoginPage />,
           },
         ],
       },
       {
-        path: rootPaths.root,
+        path: rootPaths.root, 
         element: (
-          <MainLayout>
-            <Suspense fallback={<LinearLoader />}>
-              <Outlet />
-            </Suspense>
-          </MainLayout>
+          <Suspense fallback={<Progress />}>
+            <MainLayout>
+              {/* This inner Suspense is perfect for showing a loader
+                  inside the layout while the page content loads. */}
+              <Suspense fallback={<LinearLoader />}>
+                <Outlet />
+              </Suspense>
+            </MainLayout>
+          </Suspense>
         ),
         children: [
           {
-            index: true,
+            index: true, // Matches the parent path "/"
             element: <ProtectedRoute><Dashboard /></ProtectedRoute>,
           },
           {
-            path: paths.dashboard,
+            path: paths.dashboard, 
             element: <ProtectedRoute><Dashboard /></ProtectedRoute>,
           },
           {
@@ -61,6 +74,32 @@ export const router = createBrowserRouter([
           {
             path: paths.categories,
             element: <ProtectedRoute><CategoriesPage /></ProtectedRoute>,
+          },
+
+          // nvqs section 
+          {
+            path: paths.nvqs.nvq_level_2,
+            element: <ProtectedRoute><NVQLevel2 /></ProtectedRoute>,
+          },
+          {
+            path: paths.nvqs.nvq_level_3,
+            element: <ProtectedRoute><NVQLevel3 /></ProtectedRoute>,
+          },
+          {
+            path: paths.nvqs.nvq_level_4,
+            element: <ProtectedRoute><NVQLevel4 /></ProtectedRoute>,
+          },
+          {
+            path: paths.nvqs.nvq_level_5,
+            element: <ProtectedRoute><NVQLevel5 /></ProtectedRoute>,
+          },
+          {
+            path: paths.nvqs.nvq_level_6,
+            element: <ProtectedRoute><NVQLevel6 /></ProtectedRoute>,
+          },
+          {
+            path: paths.nvqs.nvq_level_7,
+            element: <ProtectedRoute><NVQLevel7 /></ProtectedRoute>,
           },
         ],
       },

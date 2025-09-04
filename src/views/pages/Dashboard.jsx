@@ -9,9 +9,9 @@ import NiddleChart from '../../controllers/dashboardController/NiddleChart'
 
 function Dashboard() {
     return (
-        <div className='flex flex-col gap-4 lg:gap-6'>
+        <div className='flex flex-col gap-3 lg:gap-5'>
             <StatsGrid />
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 lg:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 lg:gap-5">
                 <div className="md:col-span-8 p-2 bg-white rounded-xl shadow-md border border-gray-100">
                     <h2 className="text-lg font-semibold text-gray-800 mb-4">
                         Monthly Target vs Achieved – {new Date().getFullYear()}
@@ -28,9 +28,9 @@ function Dashboard() {
 
                     <TopCampaignBarChart topCampaigns={topCampaigns} />
                 </div>
-            </div>
+            </div> 
 
-            <div className="grid  grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 lg:gap-6">
+            <div className="grid  grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 lg:gap-5">
                 <div className="p-2 bg-white rounded-xl shadow-md border border-gray-100">
                     <h2 className="text-lg font-semibold text-gray-800 mb-4">
                         Campaign Performance Overview
