@@ -5,7 +5,7 @@ import { GoDotFill } from "react-icons/go";
 export default function CollapsedItems({ subItems, open }) {
   const location = useLocation();
 
-  console.log(subItems)
+  // console.log(subItems)
 
   return (
     <div

@@ -39,7 +39,7 @@ const TopBar = ({ drawerWidth, onHandleDrawerToggle }) => {
             <input
               type="text"
               placeholder="Search..."
-              className="h-10 w-72 rounded-lg border border-gray-200 bg-gray-50 pl-12 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="h-10 w-72 rounded-lg border text-gray-800 border-gray-200 bg-gray-50 pl-12 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
         </div>

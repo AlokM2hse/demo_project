@@ -14,13 +14,18 @@ const App = lazy(() => import("../App"));
 const Dashboard = lazy(() => import("@/views/pages/Dashboard"));
 const LoginPage = lazy(() => import('@/views/pages/LoginPage'));
 const CoursesPage = lazy(() => import("../views/pages/CoursesPage"));
-const CategoriesPage = lazy(() => import("../views/pages/CategoriesPage"));
-const NVQLevel2  =  lazy(() => import("../views/pages/NVQLevel2"));
-const NVQLevel3  =  lazy(() => import("../views/pages/NVQLevel3"));
-const NVQLevel4  =  lazy(() => import("../views/pages/NVQLevel4"));
-const NVQLevel5  =  lazy(() => import("../views/pages/NVQLevel5"));
-const NVQLevel6  =  lazy(() => import("../views/pages/NVQLevel6"));
-const NVQLevel7  =  lazy(() => import("../views/pages/NVQLevel7"));
+
+const CategoriesListPage = lazy(() => import("../views/pages/category/Categories"));
+const AddCategories = lazy(() => import("../views/pages/category/AddCategories"));
+const EditCategory = lazy(() => import("../views/pages/category/EditCategory"));
+
+const NVQLevel2 = lazy(() => import("../views/pages/NVQLevel2"));
+const NVQLevel3 = lazy(() => import("../views/pages/NVQLevel3"));
+const NVQLevel4 = lazy(() => import("../views/pages/NVQLevel4"));
+const NVQLevel5 = lazy(() => import("../views/pages/NVQLevel5"));
+const NVQLevel6 = lazy(() => import("../views/pages/NVQLevel6"));
+const NVQLevel7 = lazy(() => import("../views/pages/NVQLevel7"));
+
 
 
 export const router = createBrowserRouter([
@@ -32,7 +37,7 @@ export const router = createBrowserRouter([
     ),
     children: [
       {
-        path: rootPaths.authRoot, 
+        path: rootPaths.authRoot,
         element: (
           <Suspense fallback={<Progress />}>
             <AuthLayout />
@@ -40,13 +45,13 @@ export const router = createBrowserRouter([
         ),
         children: [
           {
-            path: paths.auth.login, 
+            path: paths.auth.login,
             element: <LoginPage />,
           },
         ],
       },
       {
-        path: rootPaths.root, 
+        path: rootPaths.root,
         element: (
           <Suspense fallback={<Progress />}>
             <MainLayout>
@@ -64,16 +69,25 @@ export const router = createBrowserRouter([
             element: <ProtectedRoute><Dashboard /></ProtectedRoute>,
           },
           {
-            path: paths.dashboard, 
+            path: paths.dashboard,
             element: <ProtectedRoute><Dashboard /></ProtectedRoute>,
           },
           {
             path: paths.courses.all,
             element: <ProtectedRoute><CoursesPage /></ProtectedRoute>,
           },
+          // cateogories section
           {
-            path: paths.categories,
-            element: <ProtectedRoute><CategoriesPage /></ProtectedRoute>,
+            path: paths.category.categories,
+            element: <ProtectedRoute><CategoriesListPage /></ProtectedRoute>,
+          },
+          {
+            path: paths.category.new,
+            element: <ProtectedRoute><AddCategories /></ProtectedRoute>,
+          },
+          {
+            path: `${paths.category.edit}/:id`,
+            element: <ProtectedRoute><EditCategory /></ProtectedRoute>,
           },
 
           // nvqs section 

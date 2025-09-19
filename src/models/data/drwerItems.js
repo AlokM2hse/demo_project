@@ -26,7 +26,11 @@ export const paths = {
     signup: `/${rootPaths.authRoot}/sign-up`,
   },
   dashboard: "/dashboard",
-  categories: "/categories",
+  category: {
+    categories:"/categories",
+    new:"/categories/new",
+    edit:"/categories/edit"
+  },
   nvqs: {
     nvq:"/nvqs",
     nvq_level_2: "/nvqs/nvq-level-2",
@@ -65,10 +69,13 @@ export const drawerItems = [
   {
     id: 2,
     icon: FiList,
-    title: "Categories",
-    path: paths.categories,
-    collapsible: false,
+    title: "Category",
+    collapsible: true,
     active: true,
+    subList: [
+      { id: 41, title: "Categories", path: paths.category.categories, active: true },
+      { id: 42, title: "Add Category", path: paths.category.new, active: true },
+    ],
   },
   // {
   //   id: 3,

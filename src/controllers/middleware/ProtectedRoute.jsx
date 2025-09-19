@@ -3,8 +3,8 @@ import Cookies from "js-cookie";
 import { paths } from "../../models/data/drwerItems";
 
 const ProtectedRoute = ({ children }) => {
-  const token = Cookies.get("authToken");
-
+  const token = Cookies.get("token");
+  // console.log(token)
   if (!token) {
     return <Navigate to={paths.auth.login} />;
   }

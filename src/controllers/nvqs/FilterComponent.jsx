@@ -2,12 +2,12 @@
 
 import React from 'react';
 
-const FilterComponent = ({ filterText, onFilter, onClear }) => (
+const FilterComponent = ({ filterText, onFilter, onClear,placeholder }) => (
   <div className="relative">
     <input
       id="search"
       type="text"
-      placeholder="Filter by name..."
+      placeholder={placeholder}
       aria-label="Search Input"
       value={filterText}
       onChange={onFilter}

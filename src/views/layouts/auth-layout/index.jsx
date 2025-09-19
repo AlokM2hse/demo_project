@@ -3,7 +3,8 @@ import Cookies from "js-cookie";
 import { paths } from "@/models/data/drwerItems"; // adjust path to your routes config
 
 const AuthLayout = () => {
-  const token = Cookies.get("authToken");
+  const token = Cookies.get("token");
+  // console.log(token)
   if (token) {
     return <Navigate to={paths.dashboard} replace />;
   }

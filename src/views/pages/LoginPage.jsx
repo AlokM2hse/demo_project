@@ -3,9 +3,12 @@ import backgroundImage from "@/assets/m2hse-logo.svg";
 import { validateLogin } from "@/controllers/authController/validateLogin";
 import { toast } from "sonner";
 import { FiEye, FiEyeOff } from "react-icons/fi";
-import { generateAndSaveToken } from "@/controllers/authController/generateAndSaveToken";
 import { useNavigate } from "react-router-dom";
 import { paths } from "../../models/data/drwerItems";
+import { useDispatch, useSelector } from "react-redux";
+import { login } from "../../store/services/authServices";
+import { CircularProgress } from "@mui/material";
+
 
 const LoginPage = () => {
     const [formData, setFormData] = useState({
@@ -16,6 +19,9 @@ const LoginPage = () => {
     const navigate = useNavigate()
     const [errors, setErrors] = useState({});
     const [showPassword, setShowPassword] = useState(false);
+    const dispatch = useDispatch();
+    const { isLoading } = useSelector((state) => state.auth);
+
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -26,19 +32,23 @@ const LoginPage = () => {
         setErrors((prev) => ({ ...prev, [name]: "" }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        const errors = validateLogin(formData);
-        if (Object.keys(errors).length === 0) {
-            const token = generateAndSaveToken({ email: formData.email }, "my_secret_key_alok_gupta", 1);
-            console.log(token)
-            navigate(paths.dashboard)
-            toast.success("Login successful!");
-        } else {
-            const firstError = Object.values(errors)[0];
+        const validationErrors = validateLogin(formData);
+        if (Object.keys(validationErrors).length > 0) {
+            const firstError = Object.values(validationErrors)[0];
             toast.error(firstError);
-            setErrors(errors);
+            setErrors(validationErrors);
+            return;
         }
+        try {
+            await dispatch(login(formData)).unwrap();
+            navigate(paths.dashboard);
+        } catch (err) {
+        toast.error(err || "Login failed. Please try again.");
+
+        }
+
     };
 
     return (
@@ -114,7 +124,7 @@ const LoginPage = () => {
                             type="submit"
                             className="w-full px-4 py-2 font-bold text-white bg-[#05396C] cursor-pointer rounded-md hover:bg-[#05396cf0] transition duration-300 ease-in-out"
                         >
-                            Login
+                            {isLoading ? <CircularProgress size={16} color="white" /> : "Login"}
                         </button>
                     </div>
                 </form>
